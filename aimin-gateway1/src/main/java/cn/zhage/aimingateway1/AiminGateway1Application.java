@@ -1,4 +1,4 @@
-package cn.zhage.aimin.gateway1;
+package cn.zhage.aimingateway1;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

@@ -1,4 +1,4 @@
-package cn.zhage.aimin.gateway1;
+package cn.zhage.aimingateway1;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

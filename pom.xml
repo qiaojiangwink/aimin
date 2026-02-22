@@ -81,7 +81,7 @@
     <modules>
         <module>aimin-ai1</module>
         <module>aimin-auth1</module>
-        <module></module>
+        <module>aimin-gateway1</module>
     </modules>
 
     <build>
