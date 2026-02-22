@@ -1,6 +1,24 @@
 spring:
   application:
     name: aimin-gateway1
+  cloud:
+    gateway:
+      routes:
+        - id: aimin-auth1
+          uri: lb://aimin-auth1
+          predicates:
+            - Path=/aimin-auth/**
+        - id: aimin-ai1
+          uri: lb://aimin-ai1
+          predicates:
+            - Path=/aimin-ai/**
+    nacos:
+      server-addr: 154.201.95.199:8848
+      discovery:
+        username: nacos
+        password: orcus@123
+        namespace: c595e0ac-d863-426a-8b01-51da9850bcb7
+        group: aimin1
 
 server:
   port: 8080
