@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: aimin-ai1
+  ai:
+    deepseek:
+      api-key: REDACTED_SECRET
+      chat:
+        options:
+          model: deepseek-chat
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: deepseek-r1:1.5b
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 154.201.95.199:8848
+        username: nacos
+        password: orcus@123
+        namespace: c595e0ac-d863-426a-8b01-51da9850bcb7
+        group: aimin1
+
+server:
+  port: 8082
+  servlet:
+    context-path: /aimin-ai

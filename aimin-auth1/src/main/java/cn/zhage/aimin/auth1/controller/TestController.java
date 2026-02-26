@@ -1,0 +1,32 @@
+package cn.zhage.aimin.auth1.controller;
+
+
+import cn.dev33.satoken.stp.StpUtil;
+import cn.zhage.aimin.auth1.service.UserService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/test")
+@RequiredArgsConstructor//构造器注入
+public class TestController {
+
+    private final UserService userService;
+    @GetMapping("/test")
+    public String test() {
+        try {
+            StpUtil.checkLogin();
+        }catch (Exception e) {
+            return "请先登录";
+        }
+        return "登录成功";
+    }
+
+    @GetMapping("/getAll")
+    public String getAll(){
+        return userService.list().toString();
+    }
+
+}
