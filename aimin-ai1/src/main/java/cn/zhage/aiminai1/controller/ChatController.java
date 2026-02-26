@@ -32,6 +32,8 @@ public class ChatController {
 
     private final ChatClient chatClient;
 
+    private final ChatMemory chatMemory;
+
     @GetMapping("/ai")
     public String generateChatClient(@RequestParam(value = "message", defaultValue = "Tell me a joke") String message) {
         return chatClient.prompt(message)
