@@ -3,6 +3,6 @@ spring:
     mongodb:
       host: 154.201.95.199
       port: 27017
-      username: chat
-      password: 123456
-      database: chat
+      username: chat1
+      password: chat1@
+      database: aimin1
