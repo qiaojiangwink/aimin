@@ -117,6 +117,12 @@
                 <version>${mybatis-plus-join.version}</version>
             </dependency>
 
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-generator</artifactId>
+                <version>3.5.15</version>
+            </dependency>
+
 
         </dependencies>
     </dependencyManagement>
@@ -126,6 +132,7 @@
         <module>aimin-auth1</module>
         <module>aimin-gateway1</module>
         <module>aimin-common</module>
+        <module>aimin-generator1</module>
     </modules>
 
     <build>
