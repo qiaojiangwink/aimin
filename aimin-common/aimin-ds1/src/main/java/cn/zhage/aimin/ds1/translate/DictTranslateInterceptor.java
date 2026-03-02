@@ -2,6 +2,7 @@ package cn.zhage.aimin.ds1.translate;
 
 
 import cn.zhage.aimin.ds1.annotation.DictTranslate;
+import cn.zhage.aimin.ds1.mapper.DictMapper;
 import org.apache.ibatis.plugin.Interceptor;
 import org.apache.ibatis.plugin.Invocation;
 
