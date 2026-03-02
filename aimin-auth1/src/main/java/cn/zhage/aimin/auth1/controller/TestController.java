@@ -3,12 +3,15 @@ package cn.zhage.aimin.auth1.controller;
 
 import cn.dev33.satoken.stp.StpUtil;
 import cn.zhage.aimin.auth1.dto.UserDTO;
+import cn.zhage.aimin.auth1.entity.User;
 import cn.zhage.aimin.auth1.service.UserService;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.sql.Wrapper;
 import java.util.List;
 
 @RestController
@@ -34,10 +37,16 @@ public class TestController {
 
     @GetMapping("/join")
     public String join(){
-        List<UserDTO> list = userService.getUserListJoinAddress(1);
+        List<UserDTO> list = userService.getUserListJoinAddress(2);
         for (Object userDTO : list){
             System.out.println(userDTO);
         }
+        return "success";
+    }
+
+    @GetMapping("/join2")
+    public String join2(){
+        List<User> list = userService.listDeep(Wrappers.emptyWrapper());
         return "success";
     }
 }

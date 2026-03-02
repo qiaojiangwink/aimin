@@ -8,8 +8,8 @@ import lombok.Data;
 @TableName("t_address1")
 public class Address {
     private Long id;
-    private Long userId;
-    private String name;
+    private int userId;
+
     private String city;
     private String address;
 }
