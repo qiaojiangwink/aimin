@@ -1,7 +1,8 @@
 package cn.zhage.aimin.ds1.service;
 
+import cn.zhage.aimin.ds1.entity.Dict;
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.oimc.aimin.ds.dict.entity.Dict;
+
 
 /**
  * <p>
