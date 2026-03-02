@@ -1,5 +1,6 @@
 package cn.zhage.aimin.auth1.entity;
 
+import cn.zhage.aimin.ds1.annotation.DictTranslate;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.github.yulichang.annotation.EntityMapping;
@@ -21,6 +22,12 @@ public class User {
 
     @TableField("pid")
     private int pid;
+
+    @TableField("sex")
+    @DictTranslate(valueTo = "sexName")
+    private int sex;
+
+    private String sexName;
 
     @TableField(exist = false)
     @EntityMapping(thisField = "pid", joinField = "id")

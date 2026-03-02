@@ -1,0 +1,42 @@
+package cn.zhage.aimin.ds1.translate;
+
+
+import cn.zhage.aimin.ds1.annotation.DictTranslate;
+import org.apache.ibatis.plugin.Interceptor;
+import org.apache.ibatis.plugin.Invocation;
+
+import java.lang.reflect.Field;
+import java.util.List;
+
+public class DictTranslateInterceptor implements Interceptor {
+
+    private DictMapper dictMapper;
+    @Override
+    public Object intercept(Invocation invocation) throws Throwable {
+        //1.查询出数据来
+        //2.遍历字段是否有@DictTranslate注解
+        //3.有就获取注解的valueTo的key
+        //4.在dict表中查询valueTo的value
+        Object result = invocation.proceed();
+        if (result instanceof List){
+            for (Object object : (List<?>)result){
+                Class<?> Clazz = object.getClass();
+                for (Field field : Clazz.getDeclaredFields()) {
+                    DictTranslate annotation = field.getAnnotation(DictTranslate.class);
+                    String targetField = annotation.valueTo();
+                    field.setAccessible(true);
+                    Object value = field.get(object);
+
+
+
+
+                }
+
+            }
+        }
+
+        return null;
+    }
+
+
+}
