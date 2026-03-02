@@ -26,6 +26,7 @@
         <druid.version>1.2.24</druid.version>
         <spring-boot.version>3.4.0</spring-boot.version>
         <mybatis-plus-join.version>1.5.3</mybatis-plus-join.version>
+        <beetl.version>3.16.2.RELEASE</beetl.version>
     </properties>
 
 
@@ -121,6 +122,12 @@
                 <groupId>com.baomidou</groupId>
                 <artifactId>mybatis-plus-generator</artifactId>
                 <version>3.5.15</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.ibeetl</groupId>
+                <artifactId>beetl-springboot-starter-jdk17</artifactId>
+                <version>${beetl.version}</version>
             </dependency>
 
 
