@@ -1,10 +1,11 @@
 package cn.zhage.aimin.ds1.service.impl;
 
+import cn.zhage.aimin.ds1.entity.Dict;
+import cn.zhage.aimin.ds1.mapper.DictMapper;
 import cn.zhage.aimin.ds1.service.DictService;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.oimc.aimin.ds.dict.entity.Dict;
-import com.oimc.aimin.ds.dict.mapper.DictMapper;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

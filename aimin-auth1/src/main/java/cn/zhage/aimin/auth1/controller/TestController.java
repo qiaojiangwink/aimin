@@ -1,12 +1,14 @@
 package cn.zhage.aimin.auth1.controller;
 
 
+import cn.dev33.satoken.stp.SaTokenInfo;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.zhage.aimin.auth1.dto.UserDTO;
 import cn.zhage.aimin.auth1.entity.User;
 import cn.zhage.aimin.auth1.service.UserService;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -18,6 +20,10 @@ import java.util.List;
 @RequestMapping("/test")
 @RequiredArgsConstructor//构造器注入
 public class TestController {
+
+    private final RedisTemplate<String, Object> redisTemplate;
+
+
 
     private final UserService userService;
     @GetMapping("/test")
@@ -48,5 +54,18 @@ public class TestController {
     public String join2(){
         List<User> list = userService.listDeep(Wrappers.emptyWrapper());
         return "success";
+    }
+
+    @GetMapping("/redis")
+    public String redis(){
+        redisTemplate.opsForValue().set("name", "zhangsan");
+        return "success";
+    }
+
+    @GetMapping("/login1")
+    public String log(){
+        StpUtil.login(11);
+        SaTokenInfo tokenInfo = StpUtil.getTokenInfo();
+        return tokenInfo.getTokenValue();
     }
 }

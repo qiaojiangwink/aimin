@@ -12,6 +12,7 @@ spring:
   config:
     import:
       - classpath:ds.yml
+      - classpath:redis.yml
 server:
   port: 8081
   servlet:
