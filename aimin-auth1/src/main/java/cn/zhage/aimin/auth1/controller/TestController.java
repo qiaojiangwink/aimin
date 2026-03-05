@@ -62,7 +62,7 @@ public class TestController {
         return "success";
     }
 
-    @GetMapping("/login1")
+    @GetMapping("/login")
     public String log(){
         StpUtil.login(11);
         SaTokenInfo tokenInfo = StpUtil.getTokenInfo();
