@@ -22,7 +22,7 @@ public class SaTokenConfigure {
                 // 拦截地址
                 .addInclude("/**")    /* 拦截全部path */
                 // 开放地址
-                .addExclude("/favicon.ico")
+//                .addExclude("/favicon.ico")
                 // 鉴权方法：每次访问进入
                 .setAuth(obj -> {
                     String url = SaHolder.getRequest().getUrl();
@@ -30,32 +30,17 @@ public class SaTokenConfigure {
                     System.out.println("requestPath: " + url);
                     System.out.println("path: " + requestPath);
 
-                    String s = extractPath(url);
-                    System.out.println("s: " + s);
-
                     // 登录校验 -- 拦截所有路由，并排除/test/login 用于开放登录
-                    SaRouter.match("/**", "/test/login", r -> StpUtil.checkLogin());
+                    SaRouter.match("/**", "/aimin-auth/test/login", r -> StpUtil.checkLogin());
 
                     // 更多匹配 ...  */
                 })
                 // 异常处理方法：每次setAuth函数出现异常时进入
                 .setError(e -> {
+                    System.out.println("---------- 进入Sa-Token异常处理 -----------");
                     return SaResult.error(e.getMessage());
                 })
                 ;
     }
 
-    /**
-     *  截取路径中的path
-     * 例如: /test/login -> test/login
-     */
-    private String extractPath(String urlString) {
-        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(urlString);
-        String path = builder.build().getPath();
-        assert path != null;
-        if (path.startsWith("/")){
-            path = path.substring(1);
-        }
-        return path;
-    }
 }

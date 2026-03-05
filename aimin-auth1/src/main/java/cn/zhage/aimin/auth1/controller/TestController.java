@@ -64,8 +64,13 @@ public class TestController {
 
     @GetMapping("/login")
     public String log(){
-        StpUtil.login(11);
+        StpUtil.login(1);
         SaTokenInfo tokenInfo = StpUtil.getTokenInfo();
         return tokenInfo.getTokenValue();
+    }
+
+    @GetMapping("/checkLogin")
+    public String checkLogin(){
+        return "登录成功";
     }
 }
