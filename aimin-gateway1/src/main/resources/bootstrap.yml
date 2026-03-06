@@ -22,6 +22,7 @@ spring:
   config:
     import:
       - classpath:redis.yml
+      - classpath:satoken.yml
 server:
   port: 8080
   servlet:
