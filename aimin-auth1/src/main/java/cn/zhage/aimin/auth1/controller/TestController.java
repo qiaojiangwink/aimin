@@ -1,6 +1,7 @@
 package cn.zhage.aimin.auth1.controller;
 
 
+import cn.dev33.satoken.stp.SaLoginModel;
 import cn.dev33.satoken.stp.SaTokenInfo;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.zhage.aimin.auth1.dto.UserDTO;
@@ -64,7 +65,9 @@ public class TestController {
 
     @GetMapping("/login")
     public String log(){
-        StpUtil.login(1);
+        SaLoginModel saLoginModel = new SaLoginModel();
+        saLoginModel.setIsWriteHeader(false);
+        StpUtil.login(1,saLoginModel);
         SaTokenInfo tokenInfo = StpUtil.getTokenInfo();
         return tokenInfo.getTokenValue();
     }

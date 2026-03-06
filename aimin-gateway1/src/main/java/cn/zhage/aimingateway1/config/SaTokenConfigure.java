@@ -21,20 +21,21 @@ public class SaTokenConfigure {
         return new SaReactorFilter()
                 // 拦截地址
                 .addInclude("/**")    /* 拦截全部path */
-                // 开放地址
-//                .addExclude("/favicon.ico")
+                // 开放地址  只有登陆接口才需要放行不验证
+                .addExclude("/test/login")
                 // 鉴权方法：每次访问进入
                 .setAuth(obj -> {
-                    String url = SaHolder.getRequest().getUrl();
-                    String requestPath = SaHolder.getRequest().getRequestPath();
-                    System.out.println( url);
-                    System.out.println( requestPath);
-
-                    String s = extractPath(url);
-                    System.out.println("s: " + s);
+//                    String url = SaHolder.getRequest().getUrl();
+//                    String requestPath = SaHolder.getRequest().getRequestPath();
+//                    System.out.println( url);
+//                    System.out.println( requestPath);
+//
+//                    String s = extractPath(url);
+//                    System.out.println("s: " + s);
+                    System.out.println("---------- 进入Sa-Token全局认证 -----------");
 
                     // 登录校验 -- 拦截所有路由，并排除/test/login 用于开放登录
-                    SaRouter.match("/**").notMatch("/test/login").check(r -> StpUtil.checkLogin());
+                    SaRouter.match("/test/checkLogin").check(r -> StpUtil.checkLogin());
 
                     // 更多匹配 ...  */
                 })

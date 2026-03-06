@@ -19,8 +19,12 @@ spring:
         password: orcus@123
         namespace: c595e0ac-d863-426a-8b01-51da9850bcb7
         group: aimin1
-
+  config:
+    import:
+      - classpath:redis.yml
 server:
   port: 8080
   servlet:
     context-path: /aimin-auth
+
+
