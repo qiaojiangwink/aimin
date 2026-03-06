@@ -27,20 +27,35 @@ public class SaTokenConfigure {
                 .setAuth(obj -> {
                     String url = SaHolder.getRequest().getUrl();
                     String requestPath = SaHolder.getRequest().getRequestPath();
-                    System.out.println("requestPath: " + url);
-                    System.out.println("path: " + requestPath);
+                    System.out.println( url);
+                    System.out.println( requestPath);
+
+                    String s = extractPath(url);
+                    System.out.println("s: " + s);
 
                     // 登录校验 -- 拦截所有路由，并排除/test/login 用于开放登录
-                    SaRouter.match("/**", "/aimin-auth/test/login", r -> StpUtil.checkLogin());
+                    SaRouter.match("/**", "/test/login", r -> StpUtil.checkLogin());
 
                     // 更多匹配 ...  */
                 })
                 // 异常处理方法：每次setAuth函数出现异常时进入
                 .setError(e -> {
-                    System.out.println("---------- 进入Sa-Token异常处理 -----------");
                     return SaResult.error(e.getMessage());
                 })
                 ;
     }
 
+    /**
+     *  截取路径中的path
+     * 例如: /aimin-auth/test/login -> /test/login
+     */
+    private String extractPath(String urlString) {
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(urlString);
+        String path = builder.build().getPath();
+        assert path != null;
+        if (path.startsWith("/")){
+            path = path.substring(1);
+        }
+        return path;
+    }
 }

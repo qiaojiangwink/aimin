@@ -23,4 +23,4 @@ spring:
 server:
   port: 8080
   servlet:
-    context-path: /aimin-gateway1
+    context-path: /aimin-auth
