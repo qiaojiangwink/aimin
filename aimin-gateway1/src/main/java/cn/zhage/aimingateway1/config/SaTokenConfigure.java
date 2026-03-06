@@ -34,7 +34,7 @@ public class SaTokenConfigure {
                     System.out.println("s: " + s);
 
                     // 登录校验 -- 拦截所有路由，并排除/test/login 用于开放登录
-                    SaRouter.match("/**").notMatch("/test/login", "/test/checkLogin").check(r -> StpUtil.checkLogin());
+                    SaRouter.match("/**").notMatch("/test/login").check(r -> StpUtil.checkLogin());
 
                     // 更多匹配 ...  */
                 })
