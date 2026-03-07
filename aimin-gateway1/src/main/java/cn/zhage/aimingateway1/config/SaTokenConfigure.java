@@ -5,6 +5,8 @@ import cn.dev33.satoken.reactor.filter.SaReactorFilter;
 import cn.dev33.satoken.router.SaRouter;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
+import cn.zhage.aimin.satoken1.admin.AdminStpUtil;
+import cn.zhage.aimin.satoken1.user.UserStpUtil;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.util.UriComponentsBuilder;
@@ -35,7 +37,8 @@ public class SaTokenConfigure {
                     System.out.println("---------- 进入Sa-Token全局认证 -----------");
 
                     // 登录校验 -- 拦截所有路由，并排除/test/login 用于开放登录
-                    SaRouter.match("/test/checkLogin").check(r -> StpUtil.checkLogin());
+                    SaRouter.match("/test/checkLogin", () -> UserStpUtil.stpLogic.checkLogin());
+                    SaRouter.match("/test/checkAdminLogin", () -> AdminStpUtil.stpLogic.checkLogin());
 
                     // 更多匹配 ...  */
                 })

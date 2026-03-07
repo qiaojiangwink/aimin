@@ -7,6 +7,8 @@ import cn.dev33.satoken.stp.StpUtil;
 import cn.zhage.aimin.auth1.dto.UserDTO;
 import cn.zhage.aimin.auth1.entity.User;
 import cn.zhage.aimin.auth1.service.UserService;
+import cn.zhage.aimin.satoken1.admin.AdminStpUtil;
+import cn.zhage.aimin.satoken1.user.UserStpUtil;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -63,17 +65,30 @@ public class TestController {
         return "success";
     }
 
+    //测试user用户 登陆和验证
     @GetMapping("/login")
     public String log(){
-        SaLoginModel saLoginModel = new SaLoginModel();
-        saLoginModel.setIsWriteHeader(false);
-        StpUtil.login(1,saLoginModel);
-        SaTokenInfo tokenInfo = StpUtil.getTokenInfo();
-        return tokenInfo.getTokenValue();
+        SaTokenInfo saTokenInfo = UserStpUtil.miniLogin("1");
+        return saTokenInfo.getTokenValue();
     }
+
+
 
     @GetMapping("/checkLogin")
     public String checkLogin(){
+        return "登录成功";
+    }
+
+
+    // 测试admin用户 登陆和验证
+    @GetMapping("/adminLogin")
+    public String adminLogin(){
+        SaTokenInfo saTokenInfo = AdminStpUtil.login("1");
+        return saTokenInfo.getTokenValue();
+    }
+
+    @GetMapping("/checkAdminLogin")
+    public String checkAdminLogin(){
         return "登录成功";
     }
 }
