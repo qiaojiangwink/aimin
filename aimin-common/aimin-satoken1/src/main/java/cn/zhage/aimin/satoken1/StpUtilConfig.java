@@ -15,6 +15,7 @@ public class StpUtilConfig {
         adminConfig.setIsShare(true);
         adminConfig.setIsLog(true);
         adminConfig.setTokenStyle("random-64");
+        adminConfig.setIsWriteHeader(false);//
         AdminStpUtil.stpLogic.setConfig(adminConfig);
 
         SaTokenConfig userConfig = new SaTokenConfig();
@@ -25,6 +26,7 @@ public class StpUtilConfig {
         userConfig.setIsShare(true);
         userConfig.setIsLog(true);
         userConfig.setTokenStyle("random-64");
+        adminConfig.setIsWriteHeader(false);//
         UserStpUtil.stpLogic.setConfig(userConfig);
     }
 }

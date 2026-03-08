@@ -7,6 +7,7 @@ import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
 import cn.zhage.aimin.satoken1.admin.AdminStpUtil;
 import cn.zhage.aimin.satoken1.user.UserStpUtil;
+import cn.zhage.aimingateway1.auth.StrategyFactory;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.util.UriComponentsBuilder;
@@ -25,20 +26,13 @@ public class SaTokenConfigure {
                 .addInclude("/**")    /* 拦截全部path */
                 // 开放地址  只有登陆接口才需要放行不验证
                 .addExclude("/test/login")
+                .addExclude("/test/adminLogin ")
                 // 鉴权方法：每次访问进入
                 .setAuth(obj -> {
-//                    String url = SaHolder.getRequest().getUrl();
-//                    String requestPath = SaHolder.getRequest().getRequestPath();
-//                    System.out.println( url);
-//                    System.out.println( requestPath);
-//
-//                    String s = extractPath(url);
-//                    System.out.println("s: " + s);
-                    System.out.println("---------- 进入Sa-Token全局认证 -----------");
+                    String path = SaHolder.getRequest().getRequestPath();
+                    System.out.println("---------- 进入Sa-Token全局认证 -----------"+path);
+                    StrategyFactory.getStrategy(path).checkAuth();
 
-                    // 登录校验 -- 拦截所有路由，并排除/test/login 用于开放登录
-                    SaRouter.match("/test/checkLogin", () -> UserStpUtil.stpLogic.checkLogin());
-                    SaRouter.match("/test/checkAdminLogin", () -> AdminStpUtil.stpLogic.checkLogin());
 
                     // 更多匹配 ...  */
                 })
