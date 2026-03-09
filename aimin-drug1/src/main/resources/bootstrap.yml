@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: aimin-drug1
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 154.201.95.199:8848
+        username: nacos
+        password: orcus@123
+        namespace: c595e0ac-d863-426a-8b01-51da9850bcb7
+        group: aimin1
+  config:
+    import:
+      - classpath:ds.yml
+server:
+  port: 8083
+  servlet:
+    context-path: /aimin-drug
+
