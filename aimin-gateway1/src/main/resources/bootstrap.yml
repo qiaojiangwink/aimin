@@ -17,7 +17,7 @@ spring:
       discovery:
         username: nacos
         password: orcus@123
-        namespace: c595e0ac-d863-426a-8b01-51da9850bcb7
+        namespace: 3175ebb8-6da9-41c9-93e4-cbbccbb79ec4
         group: aimin1
   config:
     import:

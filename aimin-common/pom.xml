@@ -28,6 +28,7 @@
         <module>aimin-mongo1</module>
         <module>aimin-redis1</module>
         <module>aimin-satoken1</module>
+        <module>aimin-base</module>
 
     </modules>
 </project>
