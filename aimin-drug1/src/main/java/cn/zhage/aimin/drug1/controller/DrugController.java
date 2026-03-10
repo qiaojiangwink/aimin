@@ -5,8 +5,7 @@ import cn.zhage.aimin.drug1.entity.Drug;
 import cn.zhage.aimin.drug1.service.DrugService;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -20,5 +19,23 @@ public class DrugController {
     public Result<?> getAll(){
         List<Drug> list = drugService.list();
         return Result.success(list);
+    }
+//    http://localhost:8083/aimin-drug/drug/getById1?aid=1
+    @RequestMapping("/getById1")
+    public Result<?> getById1(@RequestParam("aid") String c){
+        Drug drug = drugService.getById(c);
+        return Result.success(drug);
+    }
+
+    @RequestMapping("/{id}") //RESTful 风格
+    public Result<?> getById(@PathVariable Integer id){
+        Drug drug = drugService.getById(id);
+        return Result.success(drug);
+    }
+
+    @DeleteMapping("/{id}") //RESTful 风格
+    public Result<?> delete(@PathVariable Integer id){
+        drugService.removeById(id);
+        return Result.success();
     }
 }

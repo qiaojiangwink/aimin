@@ -2,6 +2,7 @@ package cn.zhage.aimin.ds1.translate;
 
 
 import cn.zhage.aimin.ds1.annotation.DictTranslate;
+import cn.zhage.aimin.ds1.entity.Dict;
 import cn.zhage.aimin.ds1.mapper.DictMapper;
 import cn.zhage.aimin.ds1.service.DictService;
 import lombok.RequiredArgsConstructor;
@@ -27,24 +28,27 @@ public class DictTranslateInterceptor implements Interceptor {
         //2.遍历字段是否有@DictTranslate注解
         //3.有就获取注解的valueTo的key
         //4.在dict表中查询valueTo的value
+        System.out.println("拦截器执行了");
         Object result = invocation.proceed();
         if (result instanceof List){
             for (Object object : (List<?>)result){
                 Class<?> Clazz = object.getClass();
                 for (Field field : Clazz.getDeclaredFields()) {
-                    DictTranslate annotation = field.getAnnotation(DictTranslate.class);
-                    String targetField = annotation.valueTo();
-                    field.setAccessible(true);
-                    Object value = field.get(object);
-                    Field declaredField = Clazz.getDeclaredField(targetField);
-                    String dictName = dictService.getById((int) value).getDictName();
-                    declaredField.setAccessible(true);
-                    declaredField.set(object,dictName);
+                    if (field.isAnnotationPresent(DictTranslate.class)) {
+                        DictTranslate annotation = field.getAnnotation(DictTranslate.class);
+                        String targetField = annotation.valueTo();
+                        field.setAccessible(true);
+                        Object value = field.get(object);
+                        Field declaredField = Clazz.getDeclaredField(targetField);
+                        Dict byId = dictService.getById((int) value);
+                        if (null != byId) {
+                            String dictName = byId.getDictName();
+                            declaredField.setAccessible(true);
+                            declaredField.set(object, dictName);
+                        }
 
-
-
+                    }
                 }
-
             }
         }
 
