@@ -1,9 +1,10 @@
 package cn.zhage.aimin.auth1.controller;
 
 
-import cn.dev33.satoken.stp.SaLoginModel;
+import cn.dev33.satoken.annotation.SaCheckPermission;
 import cn.dev33.satoken.stp.SaTokenInfo;
 import cn.dev33.satoken.stp.StpUtil;
+import cn.zhage.aimin.auth1.common.Result;
 import cn.zhage.aimin.auth1.dto.UserDTO;
 import cn.zhage.aimin.auth1.entity.User;
 import cn.zhage.aimin.auth1.service.UserService;
@@ -16,7 +17,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.sql.Wrapper;
 import java.util.List;
 
 @RestController
@@ -68,8 +68,22 @@ public class TestController {
     //测试user用户 登陆和验证
     @GetMapping("/login")
     public String log(){
-        SaTokenInfo saTokenInfo = UserStpUtil.miniLogin("1");
+        String openId ="abd";//假设小程序传递过来的值
+        SaTokenInfo saTokenInfo = UserStpUtil.miniLogin(openId);
+        List<String> list = userService.getAllPermission();
+        redisTemplate.opsForList().leftPushAll("permission", list);
+
         return saTokenInfo.getTokenValue();
+    }
+
+    @GetMapping("/loginOut")
+    public Result<?> loginOut(){
+        String loginId = (String) UserStpUtil.stpLogic.getLoginId();
+        redisTemplate.delete(loginId);
+        UserStpUtil.stpLogic.logout();
+
+
+        return Result.success();
     }
 
 
@@ -90,5 +104,14 @@ public class TestController {
     @GetMapping("/checkAdminLogin")
     public String checkAdminLogin(){
         return "登录成功";
+    }
+
+    @GetMapping("/permission1")
+    @SaCheckPermission("user:add")
+    public String permission1(){
+        UserStpUtil.stpLogic.checkPermission("permission1");
+        UserStpUtil.stpLogic.checkRole("admin");
+
+        return "Success";
     }
 }
