@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: aimin-admin1
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 154.201.95.199:8848
+        username: nacos
+        password: orcus@123
+        namespace: 3175ebb8-6da9-41c9-93e4-cbbccbb79ec4
+        group: aimin1
+  config:
+    import:
+      - classpath:ds.yml
+      - classpath:redis.yml
+server:
+  port: 8084
+  servlet:
+    context-path: /aimin-admin
+

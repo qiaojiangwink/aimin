@@ -20,6 +20,12 @@ public class DrugController {
         List<Drug> list = drugService.list();
         return Result.success(list);
     }
+
+    @RequestMapping("/list")
+    public Result<?> getAll1(){
+        List<Drug> list = drugService.list();
+        return Result.success(list);
+    }
 //    http://localhost:8083/aimin-drug/drug/getById1?aid=1
     @RequestMapping("/getById1")
     public Result<?> getById1(@RequestParam("aid") String c){

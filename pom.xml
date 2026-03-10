@@ -187,6 +187,7 @@
         <module>aimin-common</module>
         <module>aimin-generator1</module>
         <module>aimin-drug1</module>
+        <module>aimin-admin1</module>
     </modules>
 
     <build>
