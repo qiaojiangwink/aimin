@@ -44,4 +44,10 @@ public class DrugController {
         drugService.removeById(id);
         return Result.success();
     }
+
+    @GetMapping("/categoryId/{categoryId}")
+    public Result<?> findDrugByCategoryId(@PathVariable Integer categoryId){
+        List<Drug> list = drugService.findDrugByCategoryId(categoryId);
+        return Result.success(list);
+    }
 }

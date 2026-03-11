@@ -3,6 +3,8 @@ package cn.zhage.aimin.drug1.service;
 import cn.zhage.aimin.drug1.entity.Drug;
 import com.github.yulichang.extension.mapping.base.MPJDeepService;
 
+import java.util.List;
+
 /**
  * <p>
  * 药品表，用于存储具体药品的信息和库存状态 服务类
@@ -13,4 +15,5 @@ import com.github.yulichang.extension.mapping.base.MPJDeepService;
  */
 public interface DrugService extends MPJDeepService<Drug> {
 
+    List<Drug> findDrugByCategoryId(Integer categoryId);
 }

@@ -70,8 +70,8 @@ public class TestController {
     public String log(){
         String openId ="abd";//假设小程序传递过来的值
         SaTokenInfo saTokenInfo = UserStpUtil.miniLogin(openId);
-        List<String> list = userService.getAllPermission();
-        redisTemplate.opsForList().leftPushAll("permission", list);
+//        List<String> list = userService.getAllPermission();
+//        redisTemplate.opsForList().leftPushAll("permission", list);
 
         return saTokenInfo.getTokenValue();
     }
