@@ -12,6 +12,10 @@ spring:
   config:
     import:
       - classpath:ds.yml
+      - classpath:redis.yml
+  cache:
+    caffeine:
+      spec: maximumSize=1000,expireAfterWrite=20s
 server:
   port: 8083
   servlet:
