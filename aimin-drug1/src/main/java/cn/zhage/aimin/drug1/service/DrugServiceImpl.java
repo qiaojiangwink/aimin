@@ -5,12 +5,10 @@ import cn.zhage.aimin.drug1.mapper.DrugMapper;
 import cn.zhage.aimin.drug1.service.DrugService;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.CachePut;
 import org.springframework.cache.annotation.Cacheable;
-import org.springframework.cache.caffeine.CaffeineCache;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -28,7 +26,7 @@ import java.util.List;
 public class DrugServiceImpl extends ServiceImpl<DrugMapper, Drug> implements DrugService {
 
     private final DrugMapper drugMapper;
-    private final CaffeineCache  cache;
+
     @Override
     @Cacheable(value = "drugCache", key = "#categoryId")
     public List<Drug> findDrugByCategoryId(Integer categoryId) {

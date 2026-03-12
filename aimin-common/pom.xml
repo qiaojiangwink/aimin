@@ -29,6 +29,7 @@
         <module>aimin-redis1</module>
         <module>aimin-satoken1</module>
         <module>aimin-base</module>
+        <module>aimin-cache1</module>
 
     </modules>
 </project>

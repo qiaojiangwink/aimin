@@ -21,3 +21,11 @@ server:
   servlet:
     context-path: /aimin-drug
 
+aimin:
+  cache:
+    dynamic: true
+    allowNullValues: true
+    l1CacheSize: 1000
+    l1CacheExpire: 10
+    l2CacheExpire: 20
+    cacheTimeUnit: SECONDS
