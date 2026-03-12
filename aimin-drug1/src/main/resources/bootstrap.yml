@@ -17,7 +17,7 @@ spring:
     caffeine:
       spec: maximumSize=1000,expireAfterWrite=20s
 server:
-  port: 8083
+  port: 8085
   servlet:
     context-path: /aimin-drug
 
