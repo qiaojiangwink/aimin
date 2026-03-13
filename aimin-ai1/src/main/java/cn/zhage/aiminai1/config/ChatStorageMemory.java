@@ -24,7 +24,7 @@ public class ChatStorageMemory implements ChatMemory {
         for (Message message : messages){
             Msg msg = new Msg(conversationId,message);//有参构造函数 创建一个Msg对象
             log.info("保存数据：{}",msg.getText(),msg.getText());
-            msgRepository.save(msg);//保存
+             msgRepository.save(msg);//保存
         }
     }
 

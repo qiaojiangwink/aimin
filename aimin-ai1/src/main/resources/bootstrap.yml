@@ -8,10 +8,25 @@ spring:
         options:
           model: deepseek-chat
     ollama:
-      base-url: http://localhost:11434
+      base-url: http://154.201.95.199:11434
       chat:
         options:
-          model: deepseek-r1:1.5b
+          model: qwen3.5:9b
+      embedding:
+        options:
+          model: qwen3-embedding
+    vectorstore:
+      milvus:
+        client:
+          host: "154.201.95.199"
+          port: 19530
+          username: "root"
+          password: "milvus"
+        databaseName: "default"
+        collectionName: "vector_store"
+        embeddingDimension: 4096
+        indexType: IVF_FLAT
+        metricType: COSINE
   cloud:
     nacos:
       discovery:

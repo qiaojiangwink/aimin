@@ -16,6 +16,8 @@ public class Msg {
     private Date date;
     private String type;
 
+    public Msg() {}
+
     public Msg(String conversationId, Message message) {
         this.conversationId = conversationId;
         this.text = message.getText();
