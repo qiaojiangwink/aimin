@@ -28,6 +28,7 @@ spring:
         embeddingDimension: 4096
         indexType: IVF_FLAT
         metricType: COSINE
+        initializeSchema: true
   cloud:
     nacos:
       discovery:
