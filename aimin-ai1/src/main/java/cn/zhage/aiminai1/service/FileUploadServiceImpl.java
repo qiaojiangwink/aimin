@@ -70,7 +70,11 @@ public class FileUploadServiceImpl implements FileUploadService{
                 throw new BusinessException("文件内容解析失败");
             }
 
-            // 生成关键字元数据
+            // 生成关键字元数据(它使用大语言模型（通过 chatModel）自动为文档生成关键词
+            //参数 2 表示为每个文档生成 2 个关键词
+            //提升检索精度：通过为文档添加关键词标签，后续检索时可以更准确地匹配相关文档
+            //语义增强：除了向量相似度搜索外，还可以通过关键词进行过滤或加权
+            //可解释性：关键词让文档内容更加结构化，便于理解和调试)   这个是关键词的实现，还有一种方法是生成摘要 枚举值：上一个这一个下一个
             KeywordMetadataEnricher enricher = new KeywordMetadataEnricher(chatModel, 2);
             List<Document> apply = enricher.apply(splitDocuments);
 
