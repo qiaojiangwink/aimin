@@ -42,7 +42,7 @@ public class FileUploadServiceImpl implements FileUploadService{
     private final OllamaChatModel chatModel;
 
     @Override
-    public String upload(MultipartFile file) {
+    public void upload(MultipartFile file) {
         if (file.isEmpty()){
             throw new BusinessException("不能上传空文件");
         }
@@ -83,7 +83,6 @@ public class FileUploadServiceImpl implements FileUploadService{
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        return "";
     }
 
     public List<Document> readAndSplitDocument(InputStream inputStream, String fileType) throws IOException {
