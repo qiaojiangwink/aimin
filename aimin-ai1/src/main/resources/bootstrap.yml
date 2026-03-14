@@ -8,13 +8,13 @@ spring:
         options:
           model: deepseek-chat
     ollama:
-      base-url: http://localhost:11434
+      base-url: http://192.168.1.15:11434
       chat:
         options:
-          model: deepseek-r1:1.5b
+          model: qwen3.5:9b
       embedding:
         options:
-          model: qwen3-embedding:8b
+          model: qwen3-embedding:latest
 
     vectorstore:
       milvus:
@@ -24,7 +24,7 @@ spring:
           username: "milvus"
           password: "milvus"
         databaseName: "default"
-        collectionName: "vector_store"
+        collectionName: "vector_store1"
         embeddingDimension: 4096
         indexType: IVF_FLAT
         metricType: COSINE
@@ -45,3 +45,10 @@ server:
   port: 8082
   servlet:
     context-path: /aimin-ai
+
+oss:
+  endpoint: https://oss-cn-shanghai.aliyuncs.com
+  accessKeyId: REDACTED_SECRET
+  secretAccessKey: REDACTED_SECRET
+  bucketName: orcus
+  bucketDomain: https://orcus.oss-cn-shanghai.aliyuncs.com

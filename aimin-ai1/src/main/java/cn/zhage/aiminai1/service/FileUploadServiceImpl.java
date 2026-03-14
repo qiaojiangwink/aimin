@@ -1,19 +1,30 @@
 package cn.zhage.aiminai1.service;
 
+import cn.hutool.core.util.StrUtil;
+import cn.zhage.aimin.base.Response.exception.BusinessException;
+import cn.zhage.aiminai1.config.oss.OssProperties;
+import com.aliyun.oss.ClientBuilderConfiguration;
+import com.aliyun.oss.OSS;
+import com.aliyun.oss.OSSClientBuilder;
+import com.aliyun.oss.OSSException;
+import com.aliyun.oss.common.auth.CredentialsProvider;
+import com.aliyun.oss.common.auth.DefaultCredentialProvider;
+import com.aliyun.oss.common.comm.SignVersion;
+import com.aliyun.oss.model.PutObjectRequest;
+import com.aliyun.oss.model.PutObjectResult;
+import org.springframework.ai.reader.pdf.PagePdfDocumentReader;
+import org.springframework.ai.reader.tika.TikaDocumentReader;
+import org.springframework.core.io.InputStreamResource;
+import org.springframework.core.io.Resource;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.http.client.CredentialsProvider;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.document.DocumentReader;
 import org.springframework.ai.model.transformer.KeywordMetadataEnricher;
 import org.springframework.ai.ollama.OllamaChatModel;
 import org.springframework.ai.reader.TextReader;
-import org.springframework.ai.reader.pdf.PagePdfDocumentReader;
-import org.springframework.ai.reader.tika.TikaDocumentReader;
 import org.springframework.ai.transformer.splitter.TokenTextSplitter;
 import org.springframework.ai.vectorstore.VectorStore;
-import org.springframework.core.io.InputStreamResource;
-import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -22,31 +33,23 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
 
-/*
- *
- * @author 渣哥
- */
-@Slf4j
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class FileUploadServiceImpl implements FileUploadService{
-
     private final OssProperties ossProperties;
-
     private final VectorStore vectorStore;
-
     private final OllamaChatModel chatModel;
 
     @Override
-    public void upload(MultipartFile file) {
-        if(file.isEmpty()){
+    public String upload(MultipartFile file) {
+        if (file.isEmpty()){
             throw new BusinessException("不能上传空文件");
         }
         String fileExtension = getFileExtension(file.getOriginalFilename());
         if(!isValidFileType(fileExtension)){
             throw new BusinessException("仅支持PDF/WORD/TXT格式");
         }
-
         try (InputStream ossInputStream = file.getInputStream()) {
             // 1. 上传文件到OSS
             boolean success = upload("rag", ossInputStream);
@@ -80,6 +83,7 @@ public class FileUploadServiceImpl implements FileUploadService{
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+        return "";
     }
 
     public List<Document> readAndSplitDocument(InputStream inputStream, String fileType) throws IOException {
@@ -118,11 +122,6 @@ public class FileUploadServiceImpl implements FileUploadService{
         return reader.read();
     }
 
-    /**
-     * 文件类型获取 简单的实现
-     * @param filename
-     * @return
-     */
     private String getFileExtension(String filename) {
         if (filename == null || filename.lastIndexOf(".") == -1) {
             return "";
@@ -176,4 +175,5 @@ public class FileUploadServiceImpl implements FileUploadService{
                 .region(ossProperties.getRegion())
                 .build();
     }
+
 }
