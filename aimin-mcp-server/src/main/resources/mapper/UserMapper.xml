@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.zhage.aimin.mcp.server.mapper.TableInfoMapper">
+
+    <select id="tableNames" resultType="map">
+        SELECT
+            TABLE_NAME AS 'table_name',
+                TABLE_COMMENT AS 'comment'
+        FROM
+            INFORMATION_SCHEMA.TABLES
+        WHERE
+            TABLE_SCHEMA = 'aimin'
+        ORDER BY
+            TABLE_NAME;
+    </select>
+
+
+    <select id="getFieldListByTableName" resultType="java.util.Map" parameterType="java.lang.String">
+        SELECT
+            COLUMN_NAME AS column_name,
+            DATA_TYPE AS data_type,
+            COLUMN_TYPE AS column_type,
+            COLUMN_COMMENT AS comment,
+            IS_NULLABLE AS nullable,
+            COLUMN_DEFAULT AS default_value,
+            COLUMN_KEY AS key_type,
+            EXTRA AS extra_info
+        FROM
+            INFORMATION_SCHEMA.COLUMNS
+        WHERE
+            TABLE_NAME = #{tableName}   -- Replace with your table name
+        ORDER BY
+            ORDINAL_POSITION;
+    </select>
+
+</mapper>
