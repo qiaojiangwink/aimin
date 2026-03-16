@@ -2,6 +2,7 @@ package cn.zhage.aimin.auth1.entity;
 
 import cn.zhage.aimin.ds1.annotation.DictTranslate;
 import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.github.yulichang.annotation.EntityMapping;
 import lombok.Data;
@@ -40,5 +41,7 @@ public class User {
     @EntityMapping(thisField = "id", joinField = "userId")
     private List<Address> addressList;
 
+    @TableLogic
+    private String deleted;
 
 }
