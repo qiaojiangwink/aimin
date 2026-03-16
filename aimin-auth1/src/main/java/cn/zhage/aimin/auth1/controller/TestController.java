@@ -114,4 +114,11 @@ public class TestController {
 
         return "Success";
     }
+
+    @GetMapping("/delete")
+    public String delete(){
+        userService.removeById(1);
+        return "Success";
+    }
+
 }

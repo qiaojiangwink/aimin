@@ -1,0 +1,53 @@
+spring:
+  ai:
+    tools:
+      observations:
+        include-content: true  # 工具调用时是否记录完整的输入输出内容（方便调试看到工具的请求和响应）
+    chat:
+      observations:
+        log-completion: true  # 记录AI的完整回复内容（看到AI最终返回了什么）
+        log-prompt: true  # 记录发送给AI的完整提示词（看到你发给AI的问题）
+        include-error-logging: true  # 出错时记录详细错误信息（方便排查问题）
+      client:
+        observations:
+          log-prompt: true  # ChatClient级别也记录提示词（双重保险）
+    ollama:
+      base-url: http://154.201.95.199:13000  # Ollama服务器地址
+      chat:
+        options:
+          model: qwen3.5:9b  # 使用的AI模型
+    mcp:
+      client:
+        enabled: true  # 启用MCP客户端功能
+        name: my-mcp-client  # 客户端名称标识
+        version: 1.0.0  # 客户端版本号
+        request-timeout: 60s  # 请求超时时间60秒
+        type: SYNC  # 同步模式（ASYNC是异步模式）
+        sse:  # Server-Sent Events方式连接MCP服务器
+          connections:
+            server1:
+              url: http://localhost:8090  # SSE服务器地址
+#            server2:
+#              url: http://otherserver:8081
+        toolcallback:
+          enabled: true  # 启用工具回调功能（AI调用工具后会通知你）
+        stdio:  # 标准输入输出方式连接MCP服务器
+          root-change-notification: false  # 不监听根目录变化通知
+          connections:
+            server1:
+              command: java  # 启动MCP服务器的命令
+              args:  # 启动参数
+                - -Dspring.ai.mcp.server.stdio=true  # 启用stdio模式（不配也行，默认就是）
+                - -Dspring.main.web-application-type=none  # 禁用Web服务器（改用application.yml配置web-application-type: Servlet即可）
+                - -Dlogging.pattern.console=  # 清空控制台日志格式（避免日志干扰stdio通信，否则调试困难，System.out.println也打印不出来）
+                - -jar  # 指定运行jar包
+                - D:\zhage\aimin1\aimin-mcp1\aimin-mcp-server-stdio\target\aimin-mcp-server-stdio-0.0.1-SNAPSHOT.jar  # MCP服务器jar包路径
+
+server:
+  port: 8091  # 应用启动端口
+
+logging:
+  level:
+    org.springframework.ai: DEBUG
+    org.springframework.ai.chat: TRACE
+    org.springframework.ai.mcp: DEBUG

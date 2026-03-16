@@ -17,6 +17,8 @@ spring:
           model: qwen3-embedding:latest
 
     vectorstore:
+      observations:
+        log-query-response: true # 是否记录查询结果
       milvus:
         client:
           host: "154.201.95.199"
@@ -52,3 +54,14 @@ oss:
   secretAccessKey: REDACTED_SECRET
   bucketName: orcus
   bucketDomain: https://orcus.oss-cn-shanghai.aliyuncs.com
+
+
+
+logging:
+  level:
+    org:
+      springframework:
+        ai:
+          chat:
+            client:
+              advisor: DEBUG

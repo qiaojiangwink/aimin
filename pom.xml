@@ -225,8 +225,7 @@
         <module>aimin-generator1</module>
         <module>aimin-drug1</module>
         <module>aimin-admin1</module>
-        <module>aimin-mcp-server</module>
-        <module>aimin-mcp-client</module>
+        <module>aimin-mcp1</module>
     </modules>
 
     <build>
