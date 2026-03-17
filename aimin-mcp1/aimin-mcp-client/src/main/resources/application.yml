@@ -15,7 +15,7 @@ spring:
       base-url: http://154.201.95.199:13000  # Ollama服务器地址
       chat:
         options:
-          model: qwen3.5:9b  # 使用的AI模型
+          model: hf.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF:q4_k_m  # 使用的AI模型
     mcp:
       client:
         enabled: true  # 启用MCP客户端功能
@@ -27,10 +27,6 @@ spring:
           connections:
             server1:
               url: http://localhost:8090  # SSE服务器地址
-#            server2:
-#              url: http://otherserver:8081
-        toolcallback:
-          enabled: true  # 启用工具回调功能（AI调用工具后会通知你）
         stdio:  # 标准输入输出方式连接MCP服务器
           root-change-notification: false  # 不监听根目录变化通知
           connections:
@@ -48,6 +44,6 @@ server:
 
 logging:
   level:
-    org.springframework.ai: DEBUG
-    org.springframework.ai.chat: TRACE
-    org.springframework.ai.mcp: DEBUG
+    org:
+      springframework:
+        ai: DEBUG

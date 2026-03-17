@@ -6,28 +6,43 @@ import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvisor;
 import org.springframework.ai.ollama.OllamaChatModel;
+import org.springframework.ai.tool.ToolCallbackProvider;
+import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 
+
+/*
+ *
+ * @author 渣哥
+ */
 @Configuration
 @RequiredArgsConstructor
 public class ChatClientConfig {
 
-    private final ChatStorageMemory chatMemory ;
-    private final VectorStore vectorStore;
+    private final ChatStorageMemory chatMemory; // 聊天内存
+
+    private final VectorStore vectorStore; // 向量数据库
 
     @Bean
-    public ChatClient openAiChatClient(OllamaChatModel chatModel) {
-        //会话存储方案
-        MessageChatMemoryAdvisor messageChatMemoryAdvisor = MessageChatMemoryAdvisor.builder(chatMemory).build();
+    public ChatClient openAiChatClient(OllamaChatModel chatModel, ToolCallbackProvider provider) {
+        MessageChatMemoryAdvisor chatMemoryAdvisor = MessageChatMemoryAdvisor.builder(chatMemory).build();
 
-        return ChatClient.builder(chatModel)
-                .defaultAdvisors(
-                        messageChatMemoryAdvisor,
-                        new QuestionAnswerAdvisor(vectorStore)
-                )
+        var qaAdvisor = QuestionAnswerAdvisor.builder(vectorStore)
+                .searchRequest(SearchRequest.builder().similarityThreshold(0.4d).topK(2).build())
                 .build();
 
+        return ChatClient.builder(chatModel) // 模型
+                .defaultToolCallbacks(provider)
+                .defaultAdvisors(
+                        new SimpleLoggerAdvisor(),
+                        chatMemoryAdvisor,
+                        qaAdvisor
+                )
+                .build();
     }
+
 }
+

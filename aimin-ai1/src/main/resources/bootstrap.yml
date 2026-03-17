@@ -2,16 +2,27 @@ spring:
   application:
     name: aimin-ai1
   ai:
+    mcp:
+      client:
+        enabled: true  # 启用MCP客户端功能
+        name: my-mcp-client  # 客户端名称标识
+        version: 1.0.0  # 客户端版本号
+        request-timeout: 60s  # 请求超时时间60秒
+        type: SYNC  # 同步模式（ASYNC是异步模式）
+        sse: # Server-Sent Events方式连接MCP服务器
+          connections:
+            server1:
+              url: http://localhost:8090  # SSE服务器地址
     deepseek:
       api-key: REDACTED_SECRET
       chat:
         options:
           model: deepseek-chat
     ollama:
-      base-url: http://154.201.95.199:13000 
+      base-url: http://154.201.95.199:13000
       chat:
         options:
-          model: qwen3.5:9b
+          model: hf.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF:q4_k_m
       embedding:
         options:
           model: qwen3-embedding:latest
@@ -31,6 +42,11 @@ spring:
         indexType: IVF_FLAT
         metricType: COSINE
         initializeSchema: true
+    chat:
+      observations:
+        log-prompt: true
+        include-error-logging: true
+        log-completion: true
   cloud:
     nacos:
       discovery:

@@ -48,9 +48,9 @@ public class ChatController {
     public Flux<String> chat(@RequestParam("message") String message) {
         return chatClient
                 .prompt()
-                .system("你是一个医疗问诊助手，你会提供相关的医疗咨询，拒绝回答非医疗相关的问题。")
+                .system("你会根据用户的需求，查询表名，和表中对应字段，并生成sql,查询数据.")
                 .user(message)
-                .advisors(advisor -> advisor.param(ChatMemory.CONVERSATION_ID, 1))
+                .advisors(advisor -> advisor.param(ChatMemory.CONVERSATION_ID, 2))
                 .stream().content();
     }
 }

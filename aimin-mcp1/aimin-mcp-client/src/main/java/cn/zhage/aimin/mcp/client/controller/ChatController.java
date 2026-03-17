@@ -3,6 +3,8 @@ package cn.zhage.aimin.mcp.client.controller;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.tool.ToolCallback;
+import org.springframework.ai.tool.ToolCallbackProvider;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -14,6 +16,7 @@ import reactor.core.publisher.Flux;
 @RequiredArgsConstructor
 public class ChatController {
     private final ChatClient chatClient;
+    private final ToolCallbackProvider toolCallbackProvider;
     @GetMapping("/qa")
     public String qa(String msg) {
         return chatClient.prompt(msg)
@@ -29,11 +32,17 @@ public class ChatController {
 
 
 
-    @RequestMapping("/callback")
-    public String callback(String msg) {
-
+    @RequestMapping("/tools")
+    public String tools() {
+        ToolCallback[] toolCallbacks = toolCallbackProvider.getToolCallbacks();
+        for (ToolCallback toolCallback : toolCallbacks) {
+            System.out.println(toolCallback.getToolDefinition().name());
+            System.out.println(toolCallback.getToolDefinition().description());
+            System.out.println(toolCallback.getToolDefinition().inputSchema());
+        }
         return "success";
     }
+
 
 
 }
