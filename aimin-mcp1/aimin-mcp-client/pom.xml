@@ -43,6 +43,30 @@
             <artifactId>lombok</artifactId>
         </dependency>
 
+        <!-- Spring Boot 监控端点，提供健康检查、指标采集等功能 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!-- Micrometer 链路追踪桥接器，将追踪数据转换为 Brave 格式 -->
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-tracing-bridge-brave</artifactId>
+        </dependency>
+
+        <!-- Zipkin 上报器，负责将 Brave 格式的追踪数据发送到 Zipkin 服务器 -->
+        <dependency>
+            <groupId>io.zipkin.reporter2</groupId>
+            <artifactId>zipkin-reporter-brave</artifactId>
+        </dependency>
+
+        <!-- Zipkin 数据发送器，使用 URLConnection 方式发送追踪数据到 Zipkin -->
+        <dependency>
+            <groupId>io.zipkin.reporter2</groupId>
+            <artifactId>zipkin-sender-urlconnection</artifactId>
+        </dependency>
+
 
 
     </dependencies>

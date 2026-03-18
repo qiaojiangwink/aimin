@@ -18,10 +18,10 @@
         <micrometer-tracing.version>1.4.1</micrometer-tracing.version>
     </properties>
 
+
     <dependencies>
-
-
     </dependencies>
+<!-- 追踪器 比如你的 MCP 模块如果要监控 AI 模型调用的完整流程（从网关→认证→AI 服务→数据库），就可以用这个来做链路追踪。  -->
     <dependencyManagement>
         <dependencies>
             <dependency>

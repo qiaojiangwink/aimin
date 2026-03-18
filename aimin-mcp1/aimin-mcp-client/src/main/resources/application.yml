@@ -1,4 +1,8 @@
 spring:
+  application:
+    name: aimin-mcp-client
+  main:
+    web-application-type: servlet
   ai:
     tools:
       observations:
@@ -43,7 +47,32 @@ server:
   port: 8091  # 应用启动端口
 
 logging:
-  level:
-    org:
-      springframework:
-        ai: DEBUG
+  pattern:
+    level: "%5p [${spring.application.name:},%X{traceId:-},%X{spanId:-}]"  #
+  include-application-name: false
+
+# Actuator 配置
+management:
+  tracing:
+    enabled: true
+    sampling:
+      probability: 1.0  # 采样率
+
+    baggage:
+      correlation:
+        enabled: true
+
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+
+  # 健康检查和观测配置
+  endpoint:
+    health:
+      show-details: always
+
+  # 集成 Zipkin
+  zipkin:
+    tracing:
+      endpoint: http://154.201.95.199:19411/api/v2/spans
