@@ -226,6 +226,8 @@
         <module>aimin-drug1</module>
         <module>aimin-admin1</module>
         <module>aimin-mcp1</module>
+        <module>aimin-search1</module>
+
     </modules>
 
     <build>
