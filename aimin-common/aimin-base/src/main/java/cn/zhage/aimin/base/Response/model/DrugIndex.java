@@ -3,6 +3,7 @@ package cn.zhage.aimin.base.Response.model;
 
 import cn.zhage.aimin.base.Response.deserializer.BooleanDeserializer;
 import cn.zhage.aimin.base.Response.deserializer.MultiFormatDateDeserializer;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import lombok.Data;
 import org.dromara.easyes.annotation.IndexField;
@@ -35,7 +36,6 @@ public class DrugIndex implements Serializable {
     /**
      * 药品名称，例如“阿莫西林胶囊”
      */
-    //analyzer 存的时候分词，searchAnalyzer 搜索时候的分词
     @IndexField(fieldType = FieldType.TEXT, analyzer = "ik_max_word",searchAnalyzer = Analyzer.IK_SMART)
     private String name;
 
