@@ -6,15 +6,18 @@
         <groupId>cn.zhage</groupId>
         <artifactId>aimin1</artifactId>
         <version>0.0.1-SNAPSHOT</version>
+        <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <artifactId>aimin-search1</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>aimin-search1</name>
     <description>aimin-search1</description>
+
     <properties>
         <java.version>21</java.version>
     </properties>
     <dependencies>
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter</artifactId>
@@ -25,16 +28,11 @@
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
 
-
         <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-data-elasticsearch</artifactId>
+            <groupId>cn.zhage</groupId>
+            <artifactId>aimin-base</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
         </dependency>
-        <dependency>
-            <groupId>org.projectlombok</groupId>
-            <artifactId>lombok</artifactId>
-        </dependency>
-
 
     </dependencies>
 

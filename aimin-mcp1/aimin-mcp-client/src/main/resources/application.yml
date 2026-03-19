@@ -9,7 +9,7 @@ spring:
         include-content: true  # 工具调用时是否记录完整的输入输出内容（方便调试看到工具的请求和响应）
     chat:
       observations:
-        log-completion: true  # 记录AI的完整回复内容（看到AI最终返回了什么）
+        log-completion: true  # 记 你录AI的完整回复内容（看到AI最终返回了什么）
         log-prompt: true  # 记录发送给AI的完整提示词（看到你发给AI的问题）
         include-error-logging: true  # 出错时记录详细错误信息（方便排查问题）
       client:
