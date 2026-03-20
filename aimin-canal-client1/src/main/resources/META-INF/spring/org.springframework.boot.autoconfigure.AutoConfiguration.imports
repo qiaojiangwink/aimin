@@ -1,0 +1,3 @@
+cn.zhage.aimin.canal.client1.autoconfigure.SimpleCanalClientAutoConfiguration
+cn.zhage.aimin.canal.client1.autoconfigure.ClusterCanalClientAutoConfiguration
+cn.zhage.aimin.canal.client1.autoconfigure.CanalSchedulerAutoConfiguration

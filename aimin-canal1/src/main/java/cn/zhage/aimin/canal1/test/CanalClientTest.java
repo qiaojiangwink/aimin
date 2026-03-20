@@ -31,7 +31,7 @@ import java.util.Map;
  *
  * @author 渣哥
  */
-@Component
+//@Component  测试类不用注入了
 @Slf4j
 @RequiredArgsConstructor
 public class CanalClientTest {

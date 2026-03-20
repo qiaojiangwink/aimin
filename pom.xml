@@ -234,6 +234,7 @@
         <module>aimin-mcp1</module>
         <module>aimin-search1</module>
         <module>aimin-canal1</module>
+        <module>aimin-canal-client1</module>
 
     </modules>
 
