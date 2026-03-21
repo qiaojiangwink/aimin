@@ -28,7 +28,7 @@ package cn.zhage.aimin.canal.client1.handler;
  *   - RowDataHandler.buildEntity() 负责把 Canal 原始列数据转成泛型 T 对象后传入这些方法
  *
  * @param <T> ES 索引实体类型，例如 DrugIndex
- * @author 渣哥
+ * @author JR
  */
 public interface EntityHandler<T> {
 

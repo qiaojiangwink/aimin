@@ -54,7 +54,7 @@ import java.util.Optional;
  *     await-termination-seconds: 30    # 等待终止的最大时间
  * </pre>
  * 
- * @author 渣哥
+ * @author JR
  * @since 1.0.0
  */
 @Slf4j

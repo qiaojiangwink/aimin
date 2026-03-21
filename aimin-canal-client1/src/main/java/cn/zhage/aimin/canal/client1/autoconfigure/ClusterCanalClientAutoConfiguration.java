@@ -40,7 +40,7 @@ import java.util.List;
  * Bean 注册说明（同 Simple 模式，只是客户端换成了 ClusterCanalClient）：
  *   entityHandlerHolder → rowDataHandler → messageHandler → clusterCanalClient
  *
- * @author 渣哥
+ * @author JR
  */
 @AutoConfiguration
 @EnableConfigurationProperties(CanalProperties.class)

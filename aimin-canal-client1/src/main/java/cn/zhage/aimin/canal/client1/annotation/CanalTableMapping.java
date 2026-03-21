@@ -24,7 +24,7 @@ import java.lang.annotation.Target;
  *   @Target(ElementType.TYPE)     → 只能贴在【类】上，不能贴在方法或字段上
  *   @Retention(RetentionPolicy.RUNTIME) → 注解在【运行时】仍然保留，框架才能在运行时读取到它
  *
- * @author 渣哥
+ * @author JR
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

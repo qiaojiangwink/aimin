@@ -29,7 +29,7 @@ import java.util.stream.Stream;
  *     ├── SimpleCanalClient  → 覆盖 createConnector()，创建单节点连接器
  *     └── ClusterCanalClient → 覆盖 createConnector()，创建集群连接器
  *
- * @author 渣哥
+ * @author JR
  */
 @Slf4j
 public abstract class AbstractCanalClient implements CanalClient {

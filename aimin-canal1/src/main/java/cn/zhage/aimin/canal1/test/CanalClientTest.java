@@ -29,7 +29,7 @@ import java.util.Map;
  * Canal是阿里巴巴开源的MySQL数据库binlog的增量订阅&消费组件
  * 该测试类演示了如何使用Canal客户端连接Canal服务器，订阅MySQL数据库的变更事件
  *
- * @author 渣哥
+ * @author 
  */
 //@Component  测试类不用注入了
 @Slf4j

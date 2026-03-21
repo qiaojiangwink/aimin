@@ -27,7 +27,7 @@ import java.util.List;
  *   继承自 AbstractCanalClient，只需要实现 createConnector() 这一个方法，
  *   其余的 connect/receive/disconnect 都由父类完成。
  *
- * @author 渣哥
+ * @author JR
  */
 @Slf4j
 public class ClusterCanalClient extends AbstractCanalClient{

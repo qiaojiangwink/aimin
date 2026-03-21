@@ -22,7 +22,7 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
  *     batch-size: 100
  *     mode: simple
  *
- * @author 渣哥
+ * @author JR
  */
 @Data
 @ConfigurationProperties(prefix = "canal")

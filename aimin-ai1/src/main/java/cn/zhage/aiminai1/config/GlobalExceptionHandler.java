@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 /*
  *
- * @author 渣哥
+ * @author 
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler {

@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 
 /*
  *
- * @author 渣哥
+ * @author 
  */
 @Component
 @CanalTableMapping("t_drug")

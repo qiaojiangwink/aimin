@@ -18,7 +18,7 @@ import com.alibaba.otter.canal.client.CanalConnector;
  *        → receive() 定时轮询拉取变更数据（循环执行）
  *        → disconnect() 应用关闭时释放连接
  *
- * @author 渣哥
+ * @author JR
  */
 public interface CanalClient {
 

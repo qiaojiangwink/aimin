@@ -7,7 +7,7 @@ import java.util.concurrent.TimeUnit;
 
 /*
  *
- * @author 渣哥
+ * @author 
  */
 @Data
 @ConfigurationProperties(prefix = "aimin.cache")

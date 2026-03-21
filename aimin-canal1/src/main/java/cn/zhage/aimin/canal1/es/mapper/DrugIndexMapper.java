@@ -14,7 +14,7 @@ import org.dromara.easyes.core.kernel.BaseEsMapper;
  * - 支持复杂的ES查询和聚合
  * - 与DrugIndex实体类映射
  * 
- * @author 渣哥
+ * @author 
  */
 public interface DrugIndexMapper extends BaseEsMapper<DrugIndex> {
     // 继承BaseEsMapper的所有方法，如：

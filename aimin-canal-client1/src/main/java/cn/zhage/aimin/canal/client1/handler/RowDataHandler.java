@@ -27,7 +27,7 @@ import java.util.Map;
  * 实现类：RowDataHandlerImpl
  *
  * @param <T> 行数据类型，固定传 CanalEntry.RowData
- * @author 渣哥
+ * @author JR
  */
 public interface RowDataHandler <T>{
 

@@ -23,7 +23,7 @@ import com.alibaba.otter.canal.protocol.Message;
  *   - 把每条 RowData 交给 RowDataHandler 继续处理
  *
  * @param <T> 消息类型，固定传 Message（Canal 协议的消息类）
- * @author 渣哥
+ * @author JR
  */
 public interface MessageHandler<T> {
 

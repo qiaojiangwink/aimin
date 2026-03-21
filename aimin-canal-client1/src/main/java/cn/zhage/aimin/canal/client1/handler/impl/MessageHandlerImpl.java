@@ -36,7 +36,7 @@ import java.util.List;
  *   - 使用 EntityHandlerHolder 根据表名查找 Handler
  *   - 调用 RowDataHandler 处理每条行数据
  *
- * @author 渣哥
+ * @author JR
  */
 public class MessageHandlerImpl implements MessageHandler<Message> {
 

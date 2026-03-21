@@ -2,7 +2,7 @@ package cn.zhage.aimin.mcp.server.controller;
 
 /*
  *
- * @author 渣哥
+ * @author 
  */
 
 import cn.zhage.aimin.mcp.server.service.TableInfoService;

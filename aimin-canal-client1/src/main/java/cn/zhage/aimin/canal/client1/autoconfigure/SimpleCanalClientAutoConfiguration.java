@@ -41,7 +41,7 @@ import java.util.List;
  *   3. messageHandler       → 依赖：entityHandlerHolder + rowDataHandler
  *   4. simpleCanalClient    → 依赖：canalProperties（配置）+ messageHandler
  *
- * @author 渣哥
+ * @author JR
  */
 @AutoConfiguration
 @EnableConfigurationProperties(CanalProperties.class)

@@ -4,7 +4,7 @@ import com.baomidou.mybatisplus.annotation.TableName;
 
 /*
  *
- * @author 渣哥
+ * @author 
  */
 @TableName("test_user")
 public class User {

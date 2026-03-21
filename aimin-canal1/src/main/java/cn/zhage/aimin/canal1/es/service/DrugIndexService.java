@@ -22,7 +22,7 @@ import org.springframework.stereotype.Service;
  * - 使用drugId作为文档唯一标识
  * - 提供防御性编程保护
  * 
- * @author 渣哥
+ * @author 
  */
 @Service
 @RequiredArgsConstructor

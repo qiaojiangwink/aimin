@@ -24,7 +24,7 @@ import java.util.List;
  * 关键方法 buildEntity() 来自父接口 RowDataHandler 的 default 实现，
  * 本类无需重写，直接继承使用。
  *
- * @author 渣哥
+ * @author JR
  */
 public class RowDataHandlerImpl implements RowDataHandler<CanalEntry.RowData> {
 

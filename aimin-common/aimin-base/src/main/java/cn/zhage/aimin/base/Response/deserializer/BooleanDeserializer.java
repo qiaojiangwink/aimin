@@ -8,7 +8,7 @@ import java.io.IOException;
 
 /*
  *
- * @author 渣哥
+ * @author 
  */
 //
 public class BooleanDeserializer extends JsonDeserializer<Boolean> {

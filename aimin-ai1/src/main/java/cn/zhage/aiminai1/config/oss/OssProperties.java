@@ -5,7 +5,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /*
  *
- * @author 渣哥
+ * @author 
  */
 @Data
 @ConfigurationProperties(prefix = "oss") // 指定配置文件的前缀
